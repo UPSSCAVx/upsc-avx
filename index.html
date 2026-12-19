@@ -680,21 +680,75 @@ async function loadModules(folder, listId, statusId, language) {
       return;
     }
 
-    pdfs.forEach(file => {
-      const link = document.createElement("a");
-      link.href = file.download_url;
-      link.textContent =
-        (language === "hindi" ? "डाउनलोड करें – " : "Download – ") +
-        file.name;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.style.display = "block";
-      link.style.margin = "10px 0";
-      link.style.color = "var(--gold)";
-      link.style.overflowWrap = "anywhere";
+   pdfs.forEach(file => {
 
-      list.appendChild(link);
-    });
+    const card = document.createElement("div");
+
+    card.style.background = "linear-gradient(135deg, #102A46, #173B5E)";
+    card.style.border = "1px solid rgba(212,166,75,0.45)";
+    card.style.borderRadius = "14px";
+    card.style.padding = "20px";
+    card.style.margin = "15px 0";
+    card.style.boxShadow = "0 5px 18px rgba(0,0,0,0.2)";
+
+    const cleanName = file.name
+        .replace(/\.pdf$/i, "")
+        .replace(/^UPSC_AVx_CSAT_RC_Module_/i, "Module ")
+        .replace(/^RC-H Module /i, "Module ")
+        .replace(/^RC Module /i, "Module ")
+        .replace(/_/g, " ")
+        .replace(/\(\d+\)/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const number = cleanName.match(/Module\s*\d+/i);
+
+    const heading = document.createElement("h3");
+    heading.textContent = cleanName;
+    heading.style.color = "#FFFFFF";
+    heading.style.fontSize = "18px";
+    heading.style.margin = "8px 0 12px";
+
+    const label = document.createElement("p");
+    label.textContent = number ? number[0].toUpperCase() : "STUDY MODULE";
+    label.style.color = "#D4A64B";
+    label.style.fontWeight = "bold";
+    label.style.fontSize = "12px";
+    label.style.letterSpacing = "1px";
+
+    const description = document.createElement("p");
+    description.textContent = language === "hindi"
+        ? "UPSC CSAT Reading Comprehension अध्ययन सामग्री।"
+        : "UPSC CSAT Reading Comprehension learning material.";
+    description.style.color = "#D5DFEA";
+    description.style.fontSize = "14px";
+    description.style.marginBottom = "18px";
+
+    const link = document.createElement("a");
+    link.href = file.download_url;
+    link.textContent = language === "hindi"
+        ? "डाउनलोड करें ↓"
+        : "Download PDF ↓";
+
+    link.target = "_blank";
+    link.rel = "noopener";
+
+    link.style.display = "inline-block";
+    link.style.background = "#D4A64B";
+    link.style.color = "#102A46";
+    link.style.padding = "10px 18px";
+    link.style.borderRadius = "7px";
+    link.style.fontWeight = "bold";
+    link.style.textDecoration = "none";
+
+    card.appendChild(label);
+    card.appendChild(heading);
+    card.appendChild(description);
+    card.appendChild(link);
+
+    list.appendChild(card);
+
+}); 
 
     status.textContent = pdfs.length + " PDF modules available.";
 
