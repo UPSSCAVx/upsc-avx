@@ -1,150 +1,627 @@
-<div class="module-card">
-        <div class="module-number">MODULE 14</div>
-        <h3>CSAT Concepts</h3>
-        <p>Exam-oriented preparation.</p>
-        <a class="download-link" href="./resources/module-14.pdf">Download PDF →</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="UPSC AVx - Learn. Practice. Excel. UPSC preparation, CSAT notes, courses and personal mentorship by Abhijeet Vishwaroop.">
+<title>UPSC AVx | Learn. Practice. Excel.</title>
+
+<style>
+:root {
+  --navy: #07111f;
+  --navy2: #101f32;
+  --gold: #d6ad58;
+  --white: #f7f7f5;
+  --muted: #b9c1cb;
+  --card: #12243a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  background: rgba(7,17,31,0.97);
+  border-bottom: 1px solid rgba(214,173,88,0.3);
+  padding: 15px 6%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+section {
+  padding: 75px 7%;
+  scroll-margin-top: 75px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 80% 20%, #24364b 0, transparent 35%),
+    var(--navy);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 560px;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  border: 1px solid rgba(214,173,88,0.4);
+  border-radius: 12px;
+  background: #101f32;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 14px;
+  border: 1px solid var(--gold);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #07111f;
+}
+
+.btn-outline {
+  color: var(--gold);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.about {
+  background: var(--navy2);
+}
+
+.about-text {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.values-grid,
+.subject-grid,
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.subject-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border: 1px solid rgba(214,173,88,0.22);
+  border-radius: 10px;
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card .small-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.notes {
+  background: var(--navy);
+}
+
+.notes-intro {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.subject-card {
+  min-height: 175px;
+}
+
+.subject-number {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.coming {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--gold);
+  font-size: 12px;
+  border: 1px solid rgba(214,173,88,0.4);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.dark-section {
+  background: var(--navy2);
+}
+        .mentorship-card {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  padding: 40px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+}
+
+.mentorship-card ul {
+  display: inline-block;
+  text-align: left;
+  color: var(--muted);
+  margin: 20px 0;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+footer {
+  padding: 25px 7%;
+  text-align: center;
+  background: #040b13;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid rgba(214,173,88,0.25);
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media (max-width: 800px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  .hero-image {
+    max-height: 420px;
+  }
+
+  .values-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  section {
+    padding: 55px 6%;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .mentorship-card {
+    padding: 25px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">UPSC AV<span>X</span></a>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#notes">CSAT Notes</a>
+      <a href="#courses">Courses</a>
+      <a href="#ebooks">E-books</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div>
+      <div class="eyebrow">UPSC Preparation • Learning • Mentorship</div>
+
+      <h1>
+        Prepare with <span class="gold">Clarity.</span><br>
+        Progress with Purpose.
+      </h1>
+
+      <p>
+        A focused learning platform for UPSC aspirants.
+        Build conceptual understanding, strengthen your
+        preparation and move towards your goals with
+        structured guidance.
+      </p>
+
+      <div class="buttons">
+        <a href="#notes" class="btn btn-gold">Explore CSAT Notes</a>
+        <a href="#mentorship" class="btn btn-outline">Explore Mentorship</a>
       </div>
 
-      <div class="module-card">
-        <div class="module-number">MODULE 15</div>
-        <h3>CSAT Concepts</h3>
-        <p>Practice and revision resources.</p>
-        <a class="download-link" href="./resources/module-15.pdf">Download PDF →</a>
+      <p class="gold" style="margin-top:25px;font-weight:bold;">
+        Learn. Practice. Excel.
+      </p>
+    </div>
+
+    <div>
+      <img
+        src="./IMG_20261219_074750_725.jpg"
+        alt="UPSC AVx official promotional poster"
+        class="hero-image"
+      >
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title">About <span class="gold">UPSC AVx</span></h2>
+
+    <p class="section-subtitle">
+      A learning initiative dedicated to meaningful and
+      systematic UPSC preparation.
+    </p>
+
+    <div class="about-text">
+      <p>
+        UPSC AVx is an educational initiative founded by
+        Abhijeet Vishwaroop. Its purpose is to make learning
+        structured, concept-oriented and exam-relevant.
+      </p>
+
+      <p style="margin-top:18px;">
+        We believe that effective preparation requires
+        conceptual clarity, consistent practice and the
+        ability to apply knowledge.
+      </p>
+    </div>
+
+    <div class="values-grid">
+      <div class="card">
+        <h3>Conceptual Clarity</h3>
+        <p>Understand the fundamentals instead of relying only on memorisation.</p>
       </div>
 
-      <div class="module-card">
-        <div class="module-number">MODULE 16</div>
-        <h3>CSAT Concepts</h3>
-        <p>Advanced preparation and application.</p>
-        <a class="download-link" href="./resources/module-16.pdf">Download PDF →</a>
+      <div class="card">
+        <h3>Structured Learning</h3>
+        <p>Follow an organised approach to subjects, topics and practice.</p>
       </div>
 
-      <div class="module-card">
-        <div class="module-number">MODULE 17</div>
-        <h3>CSAT Concepts</h3>
-        <p>Structured question-solving practice.</p>
-        <a class="download-link" href="./resources/module-17.pdf">Download PDF →</a>
+      <div class="card">
+        <h3>Consistent Action</h3>
+        <p>Convert preparation into measurable progress through regular effort.</p>
       </div>
-
-      <div class="module-card">
-        <div class="module-number">MODULE 18</div>
-        <h3>CSAT Concepts</h3>
-        <p>Revision and examination preparation.</p>
-        <a class="download-link" href="./resources/module-18.pdf">Download PDF →</a>
-      </div>
-
-      <div class="module-card">
-        <div class="module-number">MODULE 19</div>
-        <h3>CSAT Concepts</h3>
-        <p>Final learning and practice resources.</p>
-        <a class="download-link" href="./resources/module-19.pdf">Download PDF →</a>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- COURSES -->
-
-<section class="content-section" id="courses">
+<section class="notes" id="notes">
   <div class="container">
+    <h2 class="section-title">CSAT <span class="gold">Notes Library</span></h2>
 
-    <div class="section-heading">
-      <h2>Our <span class="gold">Courses</span></h2>
-      <div class="gold-line"></div>
-      <p>Focused learning for serious aspirants.</p>
-    </div>
+<p class="section-subtitle">
+      Subject-wise learning resources for UPSC Civil Services
+      Preliminary Examination – General Studies Paper II.
+    </p>
 
-    <div class="card-grid">
+    <div class="subject-grid">
 
-      <div class="info-card">
-        <div class="symbol">01</div>
-        <h3>CSAT Complete Course</h3>
-        <p>
-          Conceptual lectures, structured modules,
-          practice questions and PYQ-based preparation.
-        </p>
-      </div>
-
-      <div class="info-card">
-        <div class="symbol">02</div>
+      <div class="card subject-card">
+        <div class="subject-number">01 • READING COMPREHENSION</div>
         <h3>Reading Comprehension</h3>
         <p>
-          Passage analysis, vocabulary in context,
-          inference, assumption, tone and critical reasoning.
+          Learn passage interpretation, vocabulary in context,
+          tone, central idea, inference, assumptions and arguments.
         </p>
+        <span class="coming">Modules being added</span>
       </div>
 
-      <div class="info-card">
-        <div class="symbol">03</div>
-        <h3>UPSC Foundation</h3>
+      <div class="card subject-card">
+        <div class="subject-number">02 • LOGICAL REASONING</div>
+        <h3>Logical Reasoning</h3>
         <p>
-          Structured guidance, preparation planning
-          and examination-oriented learning.
+          Develop reasoning skills through structured concepts
+          and exam-oriented practice.
         </p>
+        <span class="coming">Resources coming soon</span>
+      </div>
+
+      <div class="card subject-card">
+        <div class="subject-number">03 • QUANTITATIVE APTITUDE</div>
+        <h3>Quantitative Aptitude</h3>
+        <p>
+          Build numerical fundamentals and learn methods
+          for solving quantitative problems.
+        </p>
+        <span class="coming">Resources coming soon</span>
+      </div>
+
+      <div class="card subject-card">
+        <div class="subject-number">04 • DATA INTERPRETATION</div>
+        <h3>Data Interpretation</h3>
+        <p>
+          Learn to analyse tables, charts, graphs and
+          numerical information.
+        </p>
+        <span class="coming">Resources coming soon</span>
+      </div>
+
+      <div class="card subject-card">
+        <div class="subject-number">05 • PRACTICE & PYQs</div>
+        <h3>CSAT Practice & PYQs</h3>
+        <p>
+          Strengthen exam readiness through previous-year
+          questions and practice exercises.
+        </p>
+        <span class="coming">Resources coming soon</span>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- EBOOKS -->
-
-<section class="content-section" id="ebooks"
-  style="background:#0d1729;">
-
+<section class="dark-section" id="courses">
   <div class="container">
+    <h2 class="section-title">Our <span class="gold">Courses</span></h2>
+    <p class="section-subtitle">
+      Structured educational programmes designed to support
+      conceptual learning and exam preparation.
+    </p>
 
-    <div class="section-heading">
-      <h2>Digital <span class="gold">Library</span></h2>
-      <div class="gold-line"></div>
-      <p>Learning resources designed for focused preparation.</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3>UPSC Foundation</h3>
+        <p>Concept-based learning for serious UPSC aspirants.</p>
+        <span class="coming">Coming soon</span>
+      </div>
+
+      <div class="card">
+        <h3>CSAT Programme</h3>
+        <p>Develop comprehension, reasoning and quantitative skills.</p>
+        <span class="coming">Coming soon</span>
+      </div>
+
+      <div class="card">
+        <h3>Answer Writing</h3>
+        <p>Improve structure, analysis and presentation in Mains answers.</p>
+        <span class="coming">Coming soon</span>
+      </div>
     </div>
-
-    <div class="ebook-area">
-      <h3>UPSC AVx E-books & Study Materials</h3>
-
-      <p>
-        Access structured notes, comprehensive study booklets,
-        practice resources and examination-oriented material.
-      </p>
-
-      <a href="#csat" class="btn">
-        Explore Learning Resources
-      </a>
-    </div>
-
   </div>
 </section>
 
-<!-- MENTORSHIP -->
-
-<section class="content-section mentorship" id="mentorship">
-
+<section class="notes" id="ebooks">
   <div class="container">
+    <h2 class="section-title">E-book <span class="gold">Store</span></h2>
+    <p class="section-subtitle">
+      Digital learning resources, notes and examination-oriented
+      study material.
+    </p>
 
-    <div class="section-heading">
-      <h2>1:1 <span class="gold">UPSC Mentorship</span></h2>
-      <div class="gold-line"></div>
+    <div class="card" style="max-width:650px;margin:auto;text-align:center;">
+      <h3>UPSC AVx Digital Library</h3>
       <p>
-        Personalized. Focused. Result-driven.
+        Our collection of e-books and downloadable study
+        resources will be introduced here.
       </p>
+      <span class="coming">New resources coming soon</span>
     </div>
+  </div>
+</section>
 
-    <div class="mentor-grid">
+<section class="dark-section" id="mentorship">
+  <div class="container">
+    <h2 class="section-title">One-to-One <span class="gold">Mentorship</span></h2>
 
-      <div class="mentor-card">
-        <h3>UPSC CSE 2027</h3>
+    <p class="section-subtitle">
+      Personalised guidance for aspirants seeking a structured
+      approach to their UPSC journey.
+    </p>
 
-        <p class="gold">
-          Complete Preparation Mentorship
-        </p>
+    <div class="mentorship-card">
+      <div class="eyebrow">UPSC CSE 2027 / 2028</div>
 
-        <div class="price">₹27,000</div>
+      <h2 style="font-size:29px;margin:15px 0;">
+        Your 1-on-1 Mentor.<br>
+        <span class="gold">Your X-Factor.</span>
+      </h2>
 
-        <p>One-time discounted programme fee.</p>
+<p style="color:var(--muted);">
+        Complete preparation guidance with individual attention
+        and structured academic support.
+      </p>
 
-<ul>
-          <li>Personalized study planning</li>
-          <li>Prelims and Mains strategy</li>
-          <li>Resource selection and guidance</li>
+      <ul>
+        <li>Personalised study planning</li>
+        <li>Prelims and Mains strategy</li>
+        <li>Resource selection and guidance</li>
+        <li>Answer writing strategy</li>
+        <li>Regular progress and accountability support</li>
+      </ul>
+
+      <div>
+        <a href="#contact" class="btn btn-gold">Enquire About Mentorship</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title">Connect with <span class="gold">UPSC AVx</span></h2>
+
+    <p>For course enquiries, mentorship and educational collaboration.</p>
+
+    <p style="margin-top:20px;">
+      <strong class="gold">Founder:</strong> Abhijeet Vishwaroop
+    </p>
+
+    <p>Contact details and official community links will be added here.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 <span>UPSC AVx</span>. All Rights Reserved.</p>
+  <p>Learn. Practice. Excel.</p>
+</footer>
+
+</body>
+</html>
