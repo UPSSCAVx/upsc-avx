@@ -642,50 +642,66 @@ footer span {
 (async function () {
   const repo = "UPSSCAVx/upsc-avx";
 
-  async function loadModules(folder, listId, statusId, language) {
-    const list = document.getElementById(listId);
-    const status = document.getElementById(statusId);
+async function loadModules(folder, listId, statusId, language) {
+  const list = document.getElementById(listId);
+  const status = document.getElementById(statusId);
 
-    try {
-      const response = await fetch(
-        https://api.github.com/repos/${repo}/contents/${folder}?ref=main
+  try {
+    status.textContent = "Loading modules...";
+
+    const url = "https://api.github.com/repos/UPSSCAVx/upsc-avx/contents/" + folder + "?ref=main";
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(GitHub API error: ${response.status});
+    }
+
+    const files = await response.json();
+
+    if (!Array.isArray(files)) {
+      throw new Error("GitHub did not return a folder file list.");
+    }
+
+    const pdfs = files
+      .filter(file =>
+        file.type === "file" &&
+        file.name.toLowerCase().endsWith(".pdf")
+      )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true })
       );
 
-      if (!response.ok) throw new Error("GitHub folder could not be loaded.");
+    list.innerHTML = "";
 
-      const files = await response.json();
-
-      const pdfs = files
-        .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".pdf"))
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-
-      if (pdfs.length === 0) {
-        status.textContent = "No PDF modules found.";
-        return;
-      }
-
-      list.innerHTML = "";
-
-      pdfs.forEach(file => {
-        const link = document.createElement("a");
-        link.href = file.download_url;
-        link.textContent = language === "hindi"
-          ? "डाउनलोड करें — " + file.name
-          : "Download — " + file.name;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.style.display = "block";
-        link.style.margin = "10px 0";
-        link.style.color = "var(--gold)";
-        link.style.overflowWrap = "anywhere";
-        list.appendChild(link);
-      });
-
-      status.textContent = pdfs.length + " PDF modules available";
-    } catch (error) {
-      status.textContent = "Unable to load modules. Please refresh the page.";
+    if (pdfs.length === 0) {
+      status.textContent = "No PDF modules found.";
+      return;
     }
+
+    pdfs.forEach(file => {
+      const link = document.createElement("a");
+      link.href = file.download_url;
+      link.textContent = language === "hindi"
+        ? "डाउनलोड करें – " + file.name
+        : "Download – " + file.name;
+
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.style.display = "block";
+      link.style.margin = "10px 0";
+      link.style.color = "var(--gold)";
+      link.style.overflowWrap = "anywhere";
+
+      list.appendChild(link);
+    });
+
+    status.textContent = pdfs.length + " PDF modules available.";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Unable to load modules: " + error.message;
   }
+}
 
   loadModules("resources", "english-modules", "english-status", "english");
   loadModules("resources-hindi", "hindi-modules", "hindi-status", "hindi");
