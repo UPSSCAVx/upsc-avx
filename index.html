@@ -615,26 +615,82 @@ footer span {
     <p>Contact details and official community links will be added here.</p>
   </div>
 </section>
- <section class="csat-library" id="csat-notes">
+<section class="csat-library" id="csat-notes">
   <div class="container">
-    <h2 class="section-title">CSAT Notes <span class="gold">Library</span></h2>
+    <h2 class="section-title">
+      CSAT Notes <span class="gold">Library</span>
+    </h2>
     <p>Structured CSAT learning resources for UPSC aspirants.</p>
 
     <div class="module-card">
       <h3>Reading Comprehension — English Medium</h3>
-      <p>Module-wise notes for conceptual understanding and practice.</p>
-     <a href="./resources/RC%20Module%2001.pdf" target="_blank">Download Module 1</a> 
+      <p>Complete module-wise notes for conceptual understanding and practice.</p>
+      <p id="english-status">Loading English modules...</p>
+      <div id="english-modules"></div>
     </div>
 
     <div class="module-card">
       <h3>Reading Comprehension — Hindi Medium</h3>
       <p>हिंदी माध्यम के अभ्यर्थियों के लिए मॉड्यूल आधारित अध्ययन सामग्री।</p>
-      <a href="resources-hindi/RC-H%20Module%2001.pdf" target="_blank">Module 1 डाउनलोड करें</a>
-      <br><br>
-      <a href="resources-hindi/RC-H%20Module%2002.pdf" target="_blank">Module 2 डाउनलोड करें</a>
+      <p id="hindi-status">हिंदी मॉड्यूल लोड हो रहे हैं...</p>
+      <div id="hindi-modules"></div>
     </div>
   </div>
- </section> 
+</section>
+
+<script>
+(async function () {
+  const repo = "UPSSCAVx/upsc-avx";
+
+  async function loadModules(folder, listId, statusId, language) {
+    const list = document.getElementById(listId);
+    const status = document.getElementById(statusId);
+
+    try {
+      const response = await fetch(
+        https://api.github.com/repos/${repo}/contents/${folder}?ref=main
+      );
+
+      if (!response.ok) throw new Error("GitHub folder could not be loaded.");
+
+      const files = await response.json();
+
+      const pdfs = files
+        .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".pdf"))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+      if (pdfs.length === 0) {
+        status.textContent = "No PDF modules found.";
+        return;
+      }
+
+      list.innerHTML = "";
+
+      pdfs.forEach(file => {
+        const link = document.createElement("a");
+        link.href = file.download_url;
+        link.textContent = language === "hindi"
+          ? "डाउनलोड करें — " + file.name
+          : "Download — " + file.name;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.style.display = "block";
+        link.style.margin = "10px 0";
+        link.style.color = "var(--gold)";
+        link.style.overflowWrap = "anywhere";
+        list.appendChild(link);
+      });
+
+      status.textContent = pdfs.length + " PDF modules available";
+    } catch (error) {
+      status.textContent = "Unable to load modules. Please refresh the page.";
+    }
+  }
+
+  loadModules("resources", "english-modules", "english-status", "english");
+  loadModules("resources-hindi", "hindi-modules", "hindi-status", "hindi");
+})();
+</script> 
 
 </main>
 
