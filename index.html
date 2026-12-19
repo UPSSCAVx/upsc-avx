@@ -639,27 +639,29 @@ footer span {
 </section>
 
 <script>
-(async function () {
-  const repo = "UPSSCAVx/upsc-avx";
-
 async function loadModules(folder, listId, statusId, language) {
   const list = document.getElementById(listId);
   const status = document.getElementById(statusId);
 
+  if (!list || !status) return;
+
   try {
     status.textContent = "Loading modules...";
 
-    const url = "https://api.github.com/repos/UPSSCAVx/upsc-avx/contents/" + folder + "?ref=main";
+    const url =
+      "https://api.github.com/repos/UPSSCAVx/upsc-avx/contents/" +
+      folder + "?ref=main";
+
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(GitHub API error: ${response.status});
+      throw new Error("GitHub API error: " + response.status);
     }
 
     const files = await response.json();
 
     if (!Array.isArray(files)) {
-      throw new Error("GitHub did not return a folder file list.");
+      throw new Error("Invalid folder response.");
     }
 
     const pdfs = files
@@ -671,7 +673,7 @@ async function loadModules(folder, listId, statusId, language) {
         a.name.localeCompare(b.name, undefined, { numeric: true })
       );
 
-    list.innerHTML = "";
+    list.replaceChildren();
 
     if (pdfs.length === 0) {
       status.textContent = "No PDF modules found.";
@@ -681,10 +683,9 @@ async function loadModules(folder, listId, statusId, language) {
     pdfs.forEach(file => {
       const link = document.createElement("a");
       link.href = file.download_url;
-      link.textContent = language === "hindi"
-        ? "डाउनलोड करें – " + file.name
-        : "Download – " + file.name;
-
+      link.textContent =
+        (language === "hindi" ? "डाउनलोड करें – " : "Download – ") +
+        file.name;
       link.target = "_blank";
       link.rel = "noopener";
       link.style.display = "block";
@@ -703,10 +704,9 @@ async function loadModules(folder, listId, statusId, language) {
   }
 }
 
-  loadModules("resources", "english-modules", "english-status", "english");
-  loadModules("resources-hindi", "hindi-modules", "hindi-status", "hindi");
-})();
-</script> 
+loadModules("resources", "english-modules", "english-status", "english");
+loadModules("resources-hindi", "hindi-modules", "hindi-status", "hindi");
+</script>
 
 </main>
 
